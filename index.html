@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Ular Tangga - SVG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="name-input-screen" class="login-card">
+        <h2 class="login-title">INPUT NAMES</h2>
+        <form id="player-form">
+            <div class="input-group">
+                <span class="icon">&#128100;</span>
+                <input type="text" id="player1-name-input" placeholder="Player 1 Name">
+            </div>
+            <div class="input-group">
+                <span class="icon">&#128100;</span>
+                <input type="text" id="player2-name-input" placeholder="Player 2 Name">
+            </div>
+            <button type="submit" class="login-button">START GAME</button>
+        </form>
+    </div>
+
+    <div id="game-screen" class="game-container" style="display: none;">
+        <h1>ULAR TANGGA - 2 PLAYER</h1>
+        
+        <div class="message" id="message"></div>
+        
+        <div class="board-container">
+            <div class="board" id="board">
+                <svg id="snake-ladder-svg"></svg>
+            </div>
+            <div class="game-info">
+                <div class="dice-container">
+                    <p>Giliran: <span id="current-player-name">Pemain 1</span> (<span id="player-symbol">♞</span>)</p>
+                    <div class="dice" id="dice">?</div>
+                    <button id="roll-button">Lempar Dadu</button>
+                    <button id="reset-button" style="margin-top: 10px;">Mulai Ulang</button>
+                </div>
+            </div>
+            
+            <div class="player-info">
+                <div class="player-info-item">
+                    <p class="player-name-display" id="player1-display">Pemain 1 (♞)</p>
+                    <div class="player-info-buttons">
+                        <button class="action-button" onclick="editPlayerName(1)">Edit</button>
+                        <button class="action-button" onclick="deletePlayerName(1)">Hapus</button>
+                    </div>
+                </div>
+                <div class="player-info-item">
+                    <p class="player-name-display" id="player2-display">Pemain 2 (♜)</p>
+                    <div class="player-info-buttons">
+                        <button class="action-button" onclick="editPlayerName(2)">Edit</button>
+                        <button class="action-button" onclick="deletePlayerName(2)">Hapus</button>
+                    </div>
+                </div>
+                <p>Posisi Pemain 1: <span id="player1-pos">1</span><br> Posisi Pemain 2: <span id="player2-pos">1</span></p>
+
+            </div>
+        </div>
+        <div class="notes" role="note">
+            <strong>Catatan:</strong>
+            <p style="margin:6px 0 0 0;">
+              - Kotak berwarna <strong>hijau</strong> menandakan <strong>tangga</strong> (naik).<br>
+              - Kotak berwarna <strong>merah</strong> menandakan <strong>ular</strong> (turun).
+            </p>
+     </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
